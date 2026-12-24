@@ -1,0 +1,4 @@
+node_modules/
+dist/
+saida/
+google-segredo.json

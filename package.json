@@ -1,0 +1,71 @@
+{
+  "name": "minha-estante",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "e2e": "node test/e2e.mjs",
+    "e2e:programa": "node test/programa.mjs",
+    "programa": "npm run build && electron .",
+    "e2e:sincronia": "node test/sincronia.mjs",
+    "site": "npm run build && rm -rf docs && cp -r dist/site docs && touch docs/.nojekyll",
+    "instalador": "npm run build && node desktop/instalador.cjs"
+  },
+  "devDependencies": {
+    "@fontsource/alegreya": "5.3.1",
+    "@fontsource/alegreya-sans": "5.3.1",
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "esbuild": "0.28.2",
+    "pdfjs-dist": "4.10.38"
+  },
+  "description": "Estante virtual e leitor de livros em PDF",
+  "author": "ZLucas24",
+  "main": "desktop/principal.cjs",
+  "build": {
+    "appId": "br.minhaestante.leitor",
+    "productName": "Minha Estante",
+    "directories": {
+      "output": "saida",
+      "buildResources": "desktop/recursos"
+    },
+    "files": [
+      "desktop/{principal,ponte,armazem,conta}.cjs",
+      "src/juntar.js",
+      "google.json",
+      "google-segredo.json",
+      "dist/leitor.html",
+      "package.json"
+    ],
+    "electronLanguages": [
+      "pt-BR",
+      "en-US"
+    ],
+    "compression": "maximum",
+    "win": {
+      "icon": "desktop/recursos/icone.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": "always",
+      "shortcutName": "Minha Estante",
+      "artifactName": "Instalar Minha Estante.${ext}",
+      "installerLanguages": [
+        "pt_BR"
+      ],
+      "language": "1046",
+      "deleteAppDataOnUninstall": false,
+      "differentialPackage": false
+    },
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "onlyLoadAppFromAsar": true
+    },
+    "publish": null
+  }
+}

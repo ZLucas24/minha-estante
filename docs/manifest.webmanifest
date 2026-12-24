@@ -1,0 +1,10 @@
+{
+  "name": "Minha Estante", "short_name": "Minha Estante", "lang": "pt-BR", "id": "./", "start_url": "./", "scope": "./", "display": "standalone",
+  "description": "Estante virtual e leitor de livros em PDF",
+  "background_color": "#e3d1ae", "theme_color": "#e3d1ae",
+  "icons": [
+    { "src": "icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icone-cheio-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
